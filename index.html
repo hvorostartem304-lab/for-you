@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Важный вопрос! 💖</title>
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffeef2 0%, #ffd6e0 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 35px 25px;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(255, 105, 135, 0.2);
+      max-width: 340px;
+      width: 90%;
+    }
+    img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+    h1 {
+      color: #d6336c;
+      font-size: 24px;
+      margin: 0 0 25px 0;
+    }
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      min-height: 60px;
+    }
+    button {
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 12px 24px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    #yesBtn {
+      background: #ff4d85;
+      color: white;
+      box-shadow: 0 4px 15px rgba(255, 77, 133, 0.4);
+    }
+    #noBtn {
+      background: #e9ecef;
+      color: #495057;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <img id="gif" src="https://tenor.com" alt="Милый котик">
+    <h1 id="question">Пойдешь со мной на свидание? 🥺</h1>
+    <div class="buttons">
+      <button id="yesBtn">Да! 💖</button>
+      <button id="noBtn">Нет</button>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const question = document.getElementById('question');
+    const gif = document.getElementById('gif');
+
+    const phrases = [
+      "Ты уверена?",
+      "Точно-точно?",
+      "Подумай еще раз!",
+      "Не нажимай сюда 😅",
+      "Я буду вкусняшки брать!",
+      "Ну пожалуйста 🥺",
+      "Ошибка: кнопка сломалась"
+    ];
+
+    let scale = 1;
+    let phraseIndex = 0;
+
+    function dodge() {
+      // Увеличиваем кнопку "Да"
+      scale += 0.25;
+      yesBtn.style.transform = `scale(${scale})`;
+
+      // Меняем текст на кнопке "Нет"
+      noBtn.innerText = phrases[phraseIndex];
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+
+      // Перемещаем кнопку "Нет" в случайное место экрана
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 20);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 20);
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = `${Math.max(10, x)}px`;
+      noBtn.style.top = `${Math.max(10, y)}px`;
+    }
+
+    // Срабатывает при наведении мышкой (ПК) и при касании (телефон)
+    noBtn.addEventListener('mouseover', dodge);
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      dodge();
+    });
+
+    // Действие при нажатии на "Да"
+    yesBtn.addEventListener('click', () => {
+      question.innerHTML = "Урааа! Это лучшее решение! 🎉<br><span style='font-size:16px; color:#555; font-weight:normal;'>Напиши мне, когда тебе удобно 😉</span>";
+      gif.src = "https://tenor.com";
+      noBtn.style.display = 'none';
+      yesBtn.style.transform = 'scale(1)';
+      
+      // Запуск конфетти
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    });
+  </script>
+
+</body>
+</html>
